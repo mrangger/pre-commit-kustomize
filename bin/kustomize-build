@@ -133,14 +133,14 @@ if [ "$recursive" = "false" ]; then
         -name "kustomization.yml" -o \
         -name "Kustomization" \
         \) | while IFS= read -r file; do
-        validate_kustomization "$file" || exit 1
-    done
+            validate_kustomization "$file" || exit 1
+        done
 else
     find "$source_dir" -type f \( \
         -name "kustomization.yaml" -o \
         -name "kustomization.yml" -o \
         -name "Kustomization" \
         \) | while IFS= read -r file; do
-        validate_kustomization "$file" || exit 1
-    done
+            validate_kustomization "$file" || exit 1
+        done
 fi
